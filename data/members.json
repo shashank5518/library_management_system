@@ -1,0 +1,20 @@
+[
+    {
+        "name": "Shashank",
+        "id": 7532,
+        "email": "shashankg5518@gmail.com",
+        "borrowed_books": []
+    },
+    {
+        "name": "Srishti",
+        "id": 5518,
+        "email": "srishtig618@gmail.com",
+        "borrowed_books": []
+    },
+    {
+        "name": "Tarun",
+        "id": 1209,
+        "email": "tgarg05@gmail.com",
+        "borrowed_books": []
+    }
+]

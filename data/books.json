@@ -1,0 +1,23 @@
+[
+    {
+        "title": "Python",
+        "isbn": "101",
+        "author": "Eric",
+        "total_copies": 5,
+        "available_copies": 5
+    },
+    {
+        "title": "FastAPI",
+        "isbn": "102",
+        "author": "Baron",
+        "total_copies": 3,
+        "available_copies": 3
+    },
+    {
+        "title": "Redis",
+        "isbn": "103",
+        "author": "Red Woman",
+        "total_copies": 5,
+        "available_copies": 3
+    }
+]
