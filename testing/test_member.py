@@ -3,7 +3,7 @@ import pytest
 from my_project.library import Member
 
 
-def test_valid_member(sample_member) -> None:
+def test_valid_member(sample_member: Member) -> None:
     assert sample_member.name == "Shashank"
     assert sample_member.id == 7532
     assert sample_member.email == "abc@gmail.com"
@@ -22,7 +22,7 @@ def test_invalid_email(email: str) -> None:
         Member("Shashank", 7532, email)
 
 
-def test_borrowed_book_count_empty(sample_member) -> None:
+def test_borrowed_book_count_empty(sample_member: Member) -> None:
     assert sample_member.borrowed_books == []
     assert sample_member.borrowed_book_count == 0
 

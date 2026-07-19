@@ -3,7 +3,9 @@ import pytest
 from my_project.library import Book, Library, Member
 
 
-def test_borrow_book(library, sample_member, sample_book) -> None:
+def test_borrow_book(
+    library: Library, sample_member: Member, sample_book: Book
+) -> None:
     library.add_book(sample_book)
     library.register_member(sample_member)
     library.borrow_book(sample_book.isbn, sample_member.id)
@@ -14,7 +16,7 @@ def test_borrow_book(library, sample_member, sample_book) -> None:
     assert book.borrowed_count == 2
 
 
-def test_borrow_unavailable_book(library, sample_member) -> None:
+def test_borrow_unavailable_book(library: Library, sample_member: Member) -> None:
     book = Book("Python", "101", "Eddard", 5, 0)
     library.add_book(book)
     library.register_member(sample_member)
@@ -24,7 +26,7 @@ def test_borrow_unavailable_book(library, sample_member) -> None:
     assert sample_member.borrowed_books == []
 
 
-def test_borrow_missing_book(library, sample_member) -> None:
+def test_borrow_missing_book(library: Library, sample_member: Member) -> None:
     library.register_member(sample_member)
     with pytest.raises(ValueError):
         library.borrow_book("101", sample_member.id)
@@ -32,7 +34,7 @@ def test_borrow_missing_book(library, sample_member) -> None:
     assert len(library.books) == 0
 
 
-def test_book_already_borrowed_by_member(library, sample_book) -> None:
+def test_book_already_borrowed_by_member(library: Library, sample_book: Book) -> None:
     member = Member("xyz", 1234, "xyz@email.com", ["101"])
     library.add_book(sample_book)
     library.register_member(member)
@@ -42,14 +44,14 @@ def test_book_already_borrowed_by_member(library, sample_book) -> None:
     assert sample_book.available_copies == 4
 
 
-def test_borrow_missing_member(library, sample_book) -> None:
+def test_borrow_missing_member(library: Library, sample_book: Book) -> None:
     library.add_book(sample_book)
     with pytest.raises(KeyError):
         library.borrow_book(sample_book.isbn, 1234)
     assert sample_book.available_copies == 4
 
 
-def test_return_book(library, sample_book) -> None:
+def test_return_book(library: Library, sample_book: Book) -> None:
     member = Member("abc", 1234, "abc@email.com", ["101"])
     library.add_book(sample_book)
     library.register_member(member)
@@ -59,7 +61,7 @@ def test_return_book(library, sample_book) -> None:
     assert len(member.borrowed_books) == 0
 
 
-def test_return_book_not_borrowed(library) -> None:
+def test_return_book_not_borrowed(library: Library) -> None:
     member = Member("abc", 1234, "abc@email.com", ["111"])
     book = Book("abc", "101", "xyz", 5, 4)
     library.register_member(member)
@@ -71,7 +73,7 @@ def test_return_book_not_borrowed(library) -> None:
     assert book.isbn not in member.borrowed_books
 
 
-def test_return_missing_book(library, sample_member) -> None:
+def test_return_missing_book(library: Library, sample_member: Member) -> None:
     library.register_member(sample_member)
     member = library.search_member(sample_member.id)
     with pytest.raises(ValueError):
@@ -79,7 +81,7 @@ def test_return_missing_book(library, sample_member) -> None:
     assert sample_member.borrowed_books == []
 
 
-def test_return_missing_member(library, sample_book) -> None:
+def test_return_missing_member(library: Library, sample_book: Book) -> None:
     library.add_book(sample_book)
     book = library.search_book(sample_book.isbn)
     with pytest.raises(KeyError):

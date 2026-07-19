@@ -2,10 +2,10 @@ import json
 
 import pytest
 
-from my_project.library import Library
+from my_project.library import Book, Library, Member
 
 
-def test_save_books(library, sample_book) -> None:
+def test_save_books(library: Library, sample_book: Book) -> None:
     library.add_book(sample_book)
     library.save_books()
     assert library.books_file.exists()
@@ -19,7 +19,7 @@ def test_save_books(library, sample_book) -> None:
     assert saved_book["available_copies"] == sample_book.available_copies
 
 
-def test_load_books(library, sample_book) -> None:
+def test_load_books(library: Library, sample_book: Book) -> None:
     library.add_book(sample_book)
     library.save_books()
     new_library = Library()
@@ -34,7 +34,7 @@ def test_load_books(library, sample_book) -> None:
     assert loaded_book.available_copies == sample_book.available_copies
 
 
-def test_save_members(library, sample_member) -> None:
+def test_save_members(library: Library, sample_member: Member) -> None:
     library.register_member(sample_member)
     library.save_members()
     assert library.members_file.exists()
@@ -47,7 +47,7 @@ def test_save_members(library, sample_member) -> None:
     assert saved_member["borrowed_books"] == sample_member.borrowed_books
 
 
-def test_load_members(library, sample_member) -> None:
+def test_load_members(library: Library, sample_member: Member) -> None:
     library.register_member(sample_member)
     library.save_members()
     new_library = Library()
